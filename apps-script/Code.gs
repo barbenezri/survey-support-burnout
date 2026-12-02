@@ -1,9 +1,9 @@
 /**
  * מקבל תשובות מהשאלון (POST) וכותב שורה אחת לכל משתתף בגיליון.
- * העמודות: submittedAt, q1 ... q35. כל משתתף מופיע בשורה נפרדת ואין בה שם או מזהה.
+ * העמודות: submittedAt, q1 ... q12. כל משתתף מופיע בשורה נפרדת ואין בה שם או מזהה.
  */
 const SHEET_NAME = 'responses';
-const EXPECTED_ITEMS = 35;
+const EXPECTED_ITEMS = 12;
 
 function doPost(e) {
   try {
