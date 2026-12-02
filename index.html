@@ -98,6 +98,13 @@ h2:empty{display:none}
     </div>
   </div>
 
+  <div id="screen3" hidden>
+    <div class="card">
+      <h1>תודה על מענה השאלון!</h1>
+      <p>התשובות שלך נשמרו. תודה רבה על ההשתתפות.</p>
+    </div>
+  </div>
+
   <div id="screen2" hidden>
     <div class="progress">
       <div class="bar"><span id="bar"></span></div>
@@ -110,7 +117,6 @@ h2:empty{display:none}
       <button id="submit">שליחה</button>
       <div class="msg" id="msg">יש לענות על כל ההיגדים לפני השליחה.</div>
     </div>
-    <div class="thanks" id="thanks">תודה על מענה השאלון!</div>
   </div>
 
 </div>
@@ -259,9 +265,9 @@ document.getElementById('submit').addEventListener('click', () => {
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ answers: answers, submittedAt: new Date().toISOString() })
   }).then(() => {
-    document.getElementById('thanks').style.display = 'block';
-    document.getElementById('msg').textContent = '';
-    submitBtn.hidden = true;
+    document.getElementById('screen2').hidden = true;
+    document.getElementById('screen3').hidden = false;
+    window.scrollTo(0, 0);
   }).catch(() => {
     submitBtn.disabled = false;
     document.getElementById('msg').textContent = 'לא הצלחנו לשלוח את התשובות. נסה שוב.';
