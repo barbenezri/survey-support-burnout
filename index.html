@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תמיכה חברתית ושחיקה הורית — שאלון מחקר</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2330;--muted:#5b6475;--accent:#2d7a5a;--accent-d:#236148;--line:#e3e7ee;--ok:#1f8a4c}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+.hero{border-radius:16px;overflow:hidden;margin:4px 0 16px;background:#dfe9e4}
+.hero svg{display:block;width:100%;height:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px}
+h1{font-size:1.5rem;margin:0 0 12px;line-height:1.35}
+.consent p{margin:0 0 10px}
+.consent .sig{color:var(--muted);margin-top:16px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:18px 0 6px;padding:12px 14px;background:#f3f7f5;border-radius:12px;font-size:15px;cursor:pointer}
+.check input{margin-top:5px;width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto}
+.btn-row{text-align:center;margin-top:16px}
+button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:16px;cursor:pointer;width:100%;max-width:320px}
+button:hover:not(:disabled){background:var(--accent-d)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{position:sticky;top:0;background:var(--bg);padding:10px 0 8px;z-index:2}
+.bar{height:8px;background:#dfe5ee;border-radius:99px;overflow:hidden}
+.bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.count{font-size:14px;color:var(--muted);margin-top:6px}
+section.survey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+section.survey h2{font-size:1.2rem;margin:0 0 6px}
+section.survey + section.survey{margin-top:0;border-top:0;border-radius:0 0 14px 14px}
+section.survey:has(+ section.survey){border-bottom:0;border-radius:14px 14px 0 0;margin-bottom:0}
+h2:empty{display:none}
+.intro:empty{display:none}
+.intro{color:var(--muted);margin:0 0 10px;font-size:15px}
+.legend{font-size:14px;color:var(--muted);background:#f3f7f5;border-radius:10px;padding:10px 12px;margin:8px 0 4px}
+.item{padding:16px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.q{display:flex;gap:10px;align-items:flex-start;font-size:1.02rem}
+.num{min-width:28px;color:var(--muted);font-weight:700}
+.item.done .num{color:var(--ok)}
+.scale{margin-top:10px;padding-inline:4px}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;margin-top:2px}
+.submit{margin-top:22px;text-align:center}
+.msg{margin-top:12px;font-size:15px;color:var(--muted)}
+.thanks{display:none;background:#e9f7ef;border:1px solid #bfe5cf;color:#17653a;border-radius:12px;padding:16px;margin-top:16px;text-align:center}
+[hidden]{display:none !important}
+@keyframes flash{0%,100%{background:transparent}50%{background:#fff3c4}}
+.item.flash{animation:flash 3s ease 1;border-radius:10px}
+.opts{display:flex;justify-content:space-between;gap:4px;margin-top:6px}
+.opt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 0;border-radius:10px}
+.opt:hover{background:#f3f7f5}
+.opt input{width:22px;height:22px;margin:0 0 6px;accent-color:var(--accent);cursor:pointer}
+.opt span{font-size:14px;color:var(--muted)}
+.opt input:checked + span{color:var(--ink);font-weight:700}
+@media (max-width:480px){
+  .q{font-size:1rem}
+  section.survey{padding:14px 12px}
+  .card{padding:18px 14px}
+  h1{font-size:1.3rem}
+  .ends{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="screen1">
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice">
+        <rect width="800" height="240" fill="#dfe9e4"/>
+        <circle cx="640" cy="62" r="36" fill="#f6f1e2"/>
+        <path d="M0 160 L140 88 L260 142 L380 66 L520 146 L640 100 L800 158 L800 240 L0 240Z" fill="#a9c4b8"/>
+        <path d="M0 200 L180 128 L330 182 L470 116 L620 186 L800 136 L800 240 L0 240Z" fill="#6f9c8c"/>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h1>תמיכה חברתית ושחיקה הורית</h1>
+      <div class="consent">
+        <p>שלום רב,</p>
+        <p>שמי [שם], ואני סטודנט/ית לתואר שני ב[שם האוניברסיטה].</p>
+        <p>במסגרת עבודת התזה שלי אני עורך/ת מחקר העוסק ב[נושא המחקר].</p>
+        <p>ההשתתפות כוללת מילוי שאלון אנונימי, הנמשך כ-[מספר] דקות.</p>
+        <p>ההשתתפות היא התנדבותית, וניתן להפסיק את מילוי השאלון בכל שלב.</p>
+        <p>המידע ישמש לצורכי מחקר בלבד, והתוצאות יוצגו בצורה מצטברת וללא פרטים מזהים.</p>
+        <p>אין תשובות נכונות או שגויות. אנא השיבו בכנות ובהתאם לחוויתכם האישית.</p>
+        <p class="sig">תודה רבה על השתתפותכם :)</p>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" id="consent">
+        <span>קראתי את המידע המופיע לעיל, הבנתי שההשתתפות במחקר היא התנדבותית ושבאפשרותי להפסיק את השתתפותי בכל שלב. אני מסכים/ה להשתתף במחקר.</span>
+      </label>
+
+      <div class="btn-row">
+        <button id="next" disabled>הדף הבא ›</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen2" hidden>
+    <div class="progress">
+      <div class="bar"><span id="bar"></span></div>
+      <div class="count" id="count"></div>
+    </div>
+
+    <div id="root"></div>
+
+    <div class="submit">
+      <button id="submit">שליחה</button>
+      <div class="msg" id="msg">יש לענות על כל ההיגדים לפני השליחה.</div>
+    </div>
+    <div class="thanks" id="thanks">תודה על מענה השאלון!</div>
+  </div>
+
+</div>
+
+<script>
+// כתובת ה-Web App של Google Apps Script (ראה README). חובה להחליף לפני פרסום.
+const SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+
+const AGREE_L = 'לא מתאים במידה רבה מאד';
+const AGREE_R = 'מתאים במידה רבה מאד';
+const FREQ = ['כלל לא','מספר פעמים בשנה','פעם בחודש או פחות','מספר פעמים בחודש','פעם בשבוע','מספר פעמים בשבוע','כל יום'];
+
+const sections = [
+  {
+    title: '',
+    intro: 'אנא ציין/י באיזו מידה כל אחד מהמשפטים הבאים מתאים למצבך כעת. התשובות האפשריות נעות בין 7 - ההתאמה הרבה ביותר למשפט הנתון, לבין 1 - כלל לא מתאים להרגשתך.',
+    legend: '<div class="legend">1 = ' + AGREE_L + ' · 7 = ' + AGREE_R + '</div>',
+    mode: 'agree',
+    items: [
+      'יש אדם קרוב ללבי הנמצא בקרבתי כאשר אני נזקק/ת לו',
+      'יש אדם קרוב ללבי שאני יכול/ה לשתף בצער ושמחה',
+      'משפחתי מנסה באמת לעזור לי',
+      'אני מקבל/ת ממשפחתי את העזרה והתמיכה הרגשית שאני זקוק/ה לה',
+      'יש אדם קרוב ללבי המהווה לגבי מקור עידוד ממני',
+      'חברים/חברות באמת מנסים לעזור לי',
+      'אני יכול/ה לסמוך על חברים/ות שלי כאשר מתעוררות בעיות',
+      'אני יכול/ה לשוחח על בעיותיי עם משפחתי',
+      'יש לי חברים/ות שאני יכול/ה לשתף אותם בשמחתי ובצערי',
+      'יש אדם קרוב לליבי שרגשותיי חשובים לו באמת',
+      'משפחתי מוכנה לעזור לי לקבל החלטות',
+      'אני יכול/ה לדבר על בעיותיי עם החברים/ות שלי'
+    ]
+  },
+  {
+    title: '',
+    intro: 'אנא ציין/י באיזו מידה כל אחד מהמשפטים הבאים מתאים למצבך כעת. התשובות האפשריות נעות בין 7 - ההתאמה הרבה ביותר למשפט הנתון, לבין 1 - כלל לא מתאים להרגשתך.',
+    legend: '',
+    mode: 'freq',
+    items: [
+      'אני מותשת עד כדי כך מתפקידי כאם, אפילו שינוח לא עוזר לי להתאושש',
+      'אני מרגישה כאילו איבדתי את דרכי כאם',
+      'אני מרגישה מותשת להלוטין מתפקידי כהורה',
+      'אין לי כל אנרגיה להשגיח על ילדיי',
+      'אינני חושבת שאני האם הטובה עבור ילדיי, כפי שהייתי בעבר',
+      'אינני יכולה לשאת יותר את תפקידי כאם',
+      'אני מרגישה שאיני מסוגלת יותר לשאת את המטען עליי כאם',
+      'אני מרגישה שכשאני משגיחה על ילדיי אני “פועלת על אוטומט”',
+      'אני אמת שוחקה כאמא',
+      'כשאני קמה בבוקר ופנים יום נוסף עם ילדיי, אני מרגישה מותשת עוד לפני שהתחלתי',
+      'אינני נהנית להיות עם ילדיי',
+      'כאם, אני מרגישה שאני לא יכולה להתמודד יותר',
+      'אני אומרת לעצמי שאני כבר לא אותה אמא שהייתי בעבר',
+      'אני עושה רק מה שאני אמורה לעשות עבור ילדיי, ולא יותר',
+      'תפקידי גורם לאובדן של משאביי',
+      'אינני יכולה להמשיך להיות אמא',
+      'אני מתבריישת באמא שנהייתי',
+      'אני כבר לא גאה בעצמי כאמא',
+      'יש לי רושם כי אני כבר לא עצמי, כשאני משגיחה על ילדיי',
+      'אינני מסוגלת עוד להראות לילדיי כמה אני אוהבת אותם',
+      'מתישה אותי המחשבה על כל מה שעלי לעשות עבור ילדיי',
+      'חוק מפעולות השגרה הרגילות (הסעות, שעת שינה, ארוחות), אינני מסוגלת לעשות עוד מאמץ עבור ילדיי',
+      'אני במצב של הישרדות בתפקידי כאם'
+    ]
+  }
+];
+
+const root = document.getElementById('root');
+const items = [];
+let n = 0;
+
+sections.forEach(sec => {
+  const el = document.createElement('section');
+  el.className = 'survey';
+  el.innerHTML = '<h2>' + sec.title + '</h2><p class="intro">' + sec.intro + '</p>' + sec.legend;
+  sec.items.forEach((text) => {
+    n++;
+    const id = 'q' + n;
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.dataset.touched = '0';
+    item.dataset.qid = id;
+    const radios = [1,2,3,4,5,6,7].map(k =>
+      '<label class="opt"><input type="radio" name="' + id + '" value="' + k + '"><span>' + k + '</span></label>'
+    ).join('');
+    const ends = sec.mode === 'agree'
+      ? '<div class="ends"><span>' + AGREE_L + '</span><span>' + AGREE_R + '</span></div>'
+      : '<div class="ends"><span>' + FREQ[0] + '</span><span>' + FREQ[6] + '</span></div>';
+    item.innerHTML =
+      '<div class="q"><span class="num">' + n + '.</span><span>' + text + '</span></div>' +
+      '<div class="scale"><div class="opts">' + radios + '</div>' + ends + '</div>';
+    item.addEventListener('change', () => {
+      item.dataset.touched = '1';
+      item.classList.add('done');
+      update();
+    });
+    el.appendChild(item);
+    items.push(item);
+  });
+  root.appendChild(el);
+});
+
+function update() {
+  const answered = items.filter(i => i.dataset.touched === '1').length;
+  const total = items.length;
+  document.getElementById('bar').style.width = (answered / total * 100) + '%';
+  document.getElementById('count').textContent = 'נענו ' + answered + ' מתוך ' + total + ' היגדים';
+  document.getElementById('msg').textContent = answered < total
+    ? 'יש לענות על כל ההיגדים לפני השליחה.'
+    : 'כל ההיגדים נענו. אפשר לשלוח.';
+}
+
+const consent = document.getElementById('consent');
+const next = document.getElementById('next');
+consent.addEventListener('change', () => { next.disabled = !consent.checked; });
+next.addEventListener('click', () => {
+  document.getElementById('screen1').hidden = true;
+  document.getElementById('screen2').hidden = false;
+  window.scrollTo(0, 0);
+});
+
+document.getElementById('submit').addEventListener('click', () => {
+  const missing = items.find(el => el.dataset.touched !== '1');
+  if (missing) {
+    missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    missing.classList.remove('flash');
+    void missing.offsetWidth;
+    missing.classList.add('flash');
+    document.getElementById('msg').textContent = 'נשארו היגדים ללא מענה. סומן ההיגד הראשון שחסר.';
+    return;
+  }
+
+  const answers = {};
+  items.forEach(item => {
+    const checked = item.querySelector('input:checked');
+    answers[item.dataset.qid] = Number(checked.value);
+  });
+
+  const submitBtn = document.getElementById('submit');
+  submitBtn.disabled = true;
+  document.getElementById('msg').textContent = 'שולח...';
+
+  // mode: 'no-cors' כי Apps Script לא מחזיר כותרות CORS. התשובה לא נקראת, ולכן מניחים הצלחה.
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ answers: answers, submittedAt: new Date().toISOString() })
+  }).then(() => {
+    document.getElementById('thanks').style.display = 'block';
+    document.getElementById('msg').textContent = '';
+    submitBtn.hidden = true;
+  }).catch(() => {
+    submitBtn.disabled = false;
+    document.getElementById('msg').textContent = 'לא הצלחנו לשלוח את התשובות. נסה שוב.';
+  });
+});
+
+update();
+</script>
+</body>
+</html>
