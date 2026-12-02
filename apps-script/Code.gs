@@ -1,9 +1,10 @@
 /**
  * מקבל תשובות מהשאלון (POST) וכותב שורה אחת לכל משתתף בגיליון.
- * העמודות: submittedAt, q1 ... q12. כל משתתף מופיע בשורה נפרדת ואין בה שם או מזהה.
+ * מספר השאלות לא קבוע: כל מזהה שאלה חדש (q1, q2, ...) מקבל עמודה חדשה בגיליון.
+ * אין בשורה שם או מזהה אישי.
  */
 const SHEET_NAME = 'responses';
-const EXPECTED_ITEMS = 12;
+const MAX_ITEMS = 200;
 
 function doPost(e) {
   try {
@@ -11,8 +12,8 @@ function doPost(e) {
     const answers = payload.answers || {};
     const keys = Object.keys(answers);
 
-    if (keys.length !== EXPECTED_ITEMS) {
-      return json({ ok: false, error: 'wrong number of answers' });
+    if (keys.length === 0 || keys.length > MAX_ITEMS) {
+      return json({ ok: false, error: 'invalid number of answers' });
     }
     for (const k of keys) {
       const v = answers[k];
@@ -23,12 +24,22 @@ function doPost(e) {
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
-    const header = ['submittedAt'].concat(keys);
-
     if (sheet.getLastRow() === 0) {
-      sheet.appendRow(header);
+      sheet.appendRow(['submittedAt']);
     }
-    sheet.appendRow([payload.submittedAt || new Date().toISOString()].concat(keys.map(k => answers[k])));
+
+    let header = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+    const newKeys = keys.filter(k => header.indexOf(k) === -1);
+    if (newKeys.length > 0) {
+      sheet.getRange(1, header.length + 1, 1, newKeys.length).setValues([newKeys]);
+      header = header.concat(newKeys);
+    }
+
+    const row = header.map(h => {
+      if (h === 'submittedAt') return payload.submittedAt || new Date().toISOString();
+      return answers[h] !== undefined ? answers[h] : '';
+    });
+    sheet.appendRow(row);
 
     return json({ ok: true });
   } catch (err) {
