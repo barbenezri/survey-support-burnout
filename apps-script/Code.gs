@@ -1,10 +1,11 @@
 /**
  * מקבל תשובות מהשאלון (POST) וכותב שורה אחת לכל משתתף בגיליון.
- * מספר השאלות לא קבוע: כל מזהה שאלה חדש (q1, q2, ...) מקבל עמודה חדשה בגיליון.
+ * כל מזהה שאלה (למשל q1, gender, pba3) מקבל עמודה משלו, ועמודות חדשות נוספות אוטומטית.
  * אין בשורה שם או מזהה אישי.
  */
 const SHEET_NAME = 'responses';
-const MAX_ITEMS = 200;
+const MAX_ITEMS = 300;
+const MAX_TEXT = 500;
 
 function doPost(e) {
   try {
@@ -17,7 +18,11 @@ function doPost(e) {
     }
     for (const k of keys) {
       const v = answers[k];
-      if (!Number.isInteger(v) || v < 1 || v > 7) {
+      if (typeof v === 'string') {
+        if (v.length > MAX_TEXT) return json({ ok: false, error: 'text too long for ' + k });
+      } else if (typeof v === 'number') {
+        if (!Number.isFinite(v)) return json({ ok: false, error: 'invalid number for ' + k });
+      } else {
         return json({ ok: false, error: 'invalid value for ' + k });
       }
     }

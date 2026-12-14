@@ -3,18 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>תמיכה חברתית ושחיקה הורית — שאלון מחקר</title>
+<title>שאלון — אמהות לתינוקות עד גיל שנה</title>
 <style>
-:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2330;--muted:#5b6475;--accent:#2d7a5a;--accent-d:#236148;--line:#e3e7ee;--ok:#1f8a4c}
+:root{--bg:#f4f6f5;--card:#fff;--ink:#1d2330;--muted:#5b6475;--accent:#2d7a5a;--accent-d:#236148;--line:#e3e7ee;--ok:#1f8a4c;--err:#b42318}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
 .topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 0 8px}
 .topbar-row{display:flex;direction:ltr;justify-content:space-between;align-items:center;gap:12px}
-.lang-btn{width:auto;max-width:none;padding:7px 14px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;white-space:nowrap}
-.lang-switch{display:flex;gap:6px}
-.lang-btn:hover:not(:disabled){background:#f3f7f5}
-.lang-btn.on{background:#fff;color:var(--ink);border:2px solid var(--accent);font-weight:700}
 .count{display:none;font-size:14px;color:var(--muted)}
 .bar-wrap{display:none;height:8px;background:#dfe5ee;border-radius:99px;overflow:hidden;margin-top:8px}
 .bar-wrap>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
@@ -32,26 +28,36 @@ button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:1
 button:hover:not(:disabled){background:var(--accent-d)}
 button:disabled{opacity:.45;cursor:not-allowed}
 section.survey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
+section.survey h2{font-size:1.2rem;margin:0 0 6px}
 .intro{color:var(--muted);margin:0 0 10px;font-size:15px}
 .legend{font-size:14px;color:var(--muted);background:#f3f7f5;border-radius:10px;padding:10px 12px;margin:8px 0 4px}
 .item{padding:16px 0;border-top:1px solid var(--line)}
 .item:first-of-type{border-top:0}
+.item[hidden]{display:none}
 .q{display:flex;gap:10px;align-items:flex-start;font-size:1.02rem}
-.num{min-width:28px;color:var(--muted);font-weight:700}
-.item.done .num{color:var(--ok)}
+.num-label{min-width:28px;color:var(--muted);font-weight:700}
+.item.done .num-label{color:var(--ok)}
 .scale{margin-top:10px;padding-inline:4px}
 .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;margin-top:2px}
-.submit{margin-top:22px;text-align:center}
-.msg{margin-top:12px;font-size:15px;color:var(--muted)}
-[hidden]{display:none !important}
-@keyframes flash{0%,100%{background:transparent}50%{background:#fff3c4}}
-.item.flash{animation:flash 3s ease 1;border-radius:10px}
+.choices{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.choice{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.choice:hover{background:#f3f7f5}
+.choice input{width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer;flex:0 0 auto}
+.other{margin:2px 0 4px 40px;width:calc(100% - 50px);padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.num-input{width:140px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-top:6px}
+.err{color:var(--err);font-size:13px;min-height:1.2em;margin-top:4px}
 .opts{display:flex;justify-content:space-between;gap:4px;margin-top:6px}
 .opt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:6px 0;border-radius:10px}
 .opt:hover{background:#f3f7f5}
 .opt input{width:22px;height:22px;margin:0 0 6px;accent-color:var(--accent);cursor:pointer}
 .opt span{font-size:14px;color:var(--muted)}
 .opt input:checked + span{color:var(--ink);font-weight:700}
+.submit{margin-top:22px;text-align:center}
+.msg{margin-top:12px;font-size:15px;color:var(--muted)}
+[hidden]{display:none !important}
+@keyframes flash{0%,100%{background:transparent}50%{background:#fff3c4}}
+.item.flash{animation:flash 3s ease 1;border-radius:10px}
+.thanks-text p{margin:0 0 10px}
 @media (max-width:480px){
   .q{font-size:1rem}
   section.survey{padding:14px 12px}
@@ -64,14 +70,13 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
 <body>
 
 <div class="wrap">
-<div class="topbar">
-  <div class="topbar-row">
-    <span class="count" id="count"></span>
-    <div class="lang-switch"><button type="button" class="lang-btn" data-lang="he">🇮🇱 עברית</button><button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button></div>
-  </div>
-  <div class="bar-wrap"><span id="bar"></span></div>
-</div>
 
+  <div class="topbar" id="topbar">
+    <div class="topbar-row">
+      <span class="count" id="count"></span>
+    </div>
+    <div class="bar-wrap"><span id="bar"></span></div>
+  </div>
 
   <div id="screen1">
     <div class="hero" aria-hidden="true">
@@ -84,16 +89,25 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
     </div>
 
     <div class="card">
-      <h1 id="h1"></h1>
-      <div class="consent" id="consent"></div>
+      <h1>שאלון — אמהות לתינוקות עד גיל שנה</h1>
+      <div class="consent">
+        <p>שלום רב 😊</p>
+        <p>שמי [שם], ואני סטודנטית לתואר שני בפסיכולוגיה באוניברסיטת [שם האוניברסיטה], [העיר], [המדינה]. אני מזמינה אותך להשתתף במחקר לעבודת הגמר שלי, בהנחיית [שם המנחה].</p>
+        <p>המחקר עוסק בחוויות הרגשיות של אמהות לתינוקות עד גיל שנה: מצב הרוח, החוויה בתפקיד ההורי, והתמיכה שהן מקבלות.</p>
+        <p>מי יכולה להשתתף? אמהות בנות 18 ומעלה שמתגוררות בישראל, ושיש להן תינוק/ת עד גיל 12 חודשים.</p>
+        <p>כמה זמן זה לוקח? כ-[מספר] דקות.</p>
+        <p>חשוב לדעת: ההשתתפות היא מרצון, ואפשר להפסיק בכל שלב בלי לתת הסבר. השאלון אנונימי, ולא נאסוף פרטים מזהים כמו שם, טלפון או מייל. הנתונים ינותחו רק ברמה הקבוצתית וישמשו לעבודת הגמר בלבד. אין תשובות נכונות או לא נכונות. חלק מהשאלות עוסקות במצב רוח ובקשיים רגשיים. אם שאלה מעוררת אי נוחות, אפשר להפסיק.</p>
+        <p>לשאלות אפשר לפנות אליי: [המייל שלך]</p>
+        <p class="sig">תודה רבה על השתתפותך :)</p>
+      </div>
 
       <label class="check">
         <input type="checkbox" id="consentBox">
-        <span id="checkText"></span>
+        <span>קראתי את המידע ואני מסכימה להשתתף במחקר.</span>
       </label>
 
       <div class="btn-row">
-        <button id="next" disabled></button>
+        <button id="next" disabled>הדף הבא ›</button>
       </div>
     </div>
   </div>
@@ -102,15 +116,25 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
     <div id="root"></div>
 
     <div class="submit">
-      <button id="submit"></button>
+      <button id="submit">שליחה</button>
       <div class="msg" id="msg"></div>
     </div>
   </div>
 
   <div id="screen3" hidden>
+    <div class="card thanks-text">
+      <h1>תודה רבה על השתתפותך במחקר! 💛</h1>
+      <p>התקופה שאחרי לידה יכולה להיות מאתגרת. אם את מרגישה מצוקה, עצב מתמשך, או מחשבות על פגיעה בעצמך, חשוב לפנות לעזרה:</p>
+      <p>• ער"ן – עזרה ראשונה נפשית: 1201 מכל טלפון, או צ'אט באתר ער"ן ובוואטסאפ 052-8451201</p>
+      <p>• רופא/ת המשפחה, אחות טיפת חלב, או קופת החולים שלך</p>
+      <p>• במצב חירום: מד"א 101, או חדר המיון הקרוב</p>
+    </div>
+  </div>
+
+  <div id="screen4" hidden>
     <div class="card">
-      <h1 id="thanksTitle"></h1>
-      <p id="thanksText"></p>
+      <h1>תודה רבה על הנכונות להשתתף!</h1>
+      <p>השאלון מיועד לאמהות בנות 18 ומעלה, שמתגוררות בישראל ושיש להן תינוק/ת עד גיל 12 חודשים.</p>
     </div>
   </div>
 
@@ -119,169 +143,287 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
 <script>
 // כתובת ה-Web App של Google Apps Script (ראה README).
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw305Mh0nGGJOsiFPi8pplYgevvKGnGGrtwWdBe5YTizJycsqF3NeWu5L81QHOaX24oPA/exec';
-const TOTAL = 12;
 
-const T = {
-  he: {
-    title: 'תמיכה חברתית ושחיקה הורית — שאלון מחקר',
-    langName: '🇮🇱 עברית',
-    h1: 'תמיכה חברתית ושחיקה הורית',
-    consent: [
-      'שלום רב,',
-      'שמי [שם], ואני סטודנט/ית לתואר שני ב[שם האוניברסיטה].',
-      'במסגרת עבודת התזה שלי אני עורך/ת מחקר העוסק ב[נושא המחקר].',
-      'ההשתתפות כוללת מילוי שאלון אנונימי, הנמשך כ-[מספר] דקות.',
-      'ההשתתפות היא התנדבותית, וניתן להפסיק את מילוי השאלון בכל שלב.',
-      'המידע ישמש לצורכי מחקר בלבד, והתוצאות יוצגו בצורה מצטברת וללא פרטים מזהים.',
-      'אין תשובות נכונות או שגויות. אנא השיבו בכנות ובהתאם לחוויתכם האישית.',
-      'תודה רבה על השתתפותכם :)'
-    ],
-    checkLabel: 'קראתי את המידע המופיע לעיל, הבנתי שההשתתפות במחקר היא התנדבותית ושבאפשרותי להפסיק את השתתפותי בכל שלב. אני מסכים/ה להשתתף במחקר.',
-    next: 'הדף הבא ›',
-    intro: 'אנא ציין/י באיזו מידה כל אחד מהמשפטים הבאים מתאים למצבך כעת. התשובות האפשריות נעות בין 7 - ההתאמה הרבה ביותר למשפט הנתון, לבין 1 - כלל לא מתאים להרגשתך.',
-    legend: '1 = לא מתאים במידה רבה מאד · 7 = מתאים במידה רבה מאד',
-    endL: 'לא מתאים במידה רבה מאד',
-    endR: 'מתאים במידה רבה מאד',
-    count: r => r === 0 ? 'כל השאלות נענו' : r === 1 ? 'נשארה שאלה אחת' : 'נשארו ' + r + ' שאלות',
-    submit: 'שליחה',
-    msgMissing: 'יש לענות על כל ההיגדים לפני השליחה.',
-    msgAll: 'כל ההיגדים נענו. אפשר לשלוח.',
-    msgFlash: 'נשארו היגדים ללא מענה. סומן ההיגד הראשון שחסר.',
-    msgSending: 'שולח...',
-    msgFail: 'לא הצלחנו לשלוח את התשובות. נסה שוב.',
-    thanksTitle: 'תודה על מענה השאלון!',
-    thanksText: 'התשובות שלך נשמרו. תודה רבה על ההשתתפות.',
-    items: [
-      'יש אדם קרוב ללבי הנמצא בקרבתי כאשר אני נזקק/ת לו',
-      'יש אדם קרוב ללבי שאני יכול/ה לשתף בצער ושמחה',
-      'משפחתי מנסה באמת לעזור לי',
-      'אני מקבל/ת ממשפחתי את העזרה והתמיכה הרגשית שאני זקוק/ה לה',
-      'יש אדם קרוב ללבי המהווה לגבי מקור עידוד ממני',
-      'חברים/חברות באמת מנסים לעזור לי',
-      'אני יכול/ה לסמוך על חברים/ות שלי כאשר מתעוררות בעיות',
-      'אני יכול/ה לשוחח על בעיותיי עם משפחתי',
-      'יש לי חברים/ות שאני יכול/ה לשתף אותם בשמחתי ובצערי',
-      'יש אדם קרוב לליבי שרגשותיי חשובים לו באמת',
-      'משפחתי מוכנה לעזור לי לקבל החלטות',
-      'אני יכול/ה לדבר על בעיותיי עם החברים/ות שלי'
-    ]
-  },
-  en: {
-    title: 'Social Support and Parental Burnout — Research Questionnaire',
-    langName: '🇬🇧 English',
-    h1: 'Social Support and Parental Burnout',
-    consent: [
-      'Hello,',
-      'My name is [name], and I am a master\'s student at [university].',
-      'As part of my thesis, I am conducting research on [research topic].',
-      'Participation involves completing an anonymous questionnaire that takes about [number] minutes.',
-      'Participation is voluntary, and you may stop at any time.',
-      'The data will be used for research purposes only, and results will be presented in aggregate form without identifying details.',
-      'There are no right or wrong answers. Please answer honestly, according to your personal experience.',
-      'Thank you very much for taking part :)'
-    ],
-    checkLabel: 'I have read the information above, I understand that participation is voluntary and that I may withdraw at any time. I agree to take part in the study.',
-    next: 'Next ›',
-    intro: 'Please indicate to what extent each of the following statements currently fits your situation. Answers range from 7 - fits me very well, to 1 - does not fit me at all.',
-    legend: '1 = Does not fit me at all · 7 = Fits me very well',
-    endL: 'Does not fit me at all',
-    endR: 'Fits me very well',
-    count: r => r === 0 ? 'All questions answered' : r === 1 ? '1 question left' : r + ' questions left',
-    submit: 'Submit',
-    msgMissing: 'Please answer all items before submitting.',
-    msgAll: 'All items answered. You can submit.',
-    msgFlash: 'Some items are unanswered. The first unanswered item is highlighted.',
-    msgSending: 'Sending...',
-    msgFail: 'We could not send your answers. Please try again.',
-    thanksTitle: 'Thank you for completing the questionnaire!',
-    thanksText: 'Your answers have been saved. Thank you very much for taking part.',
-    items: [
-      'There is a special person who is around when I am in need.',
-      'There is a special person with whom I can share my joys and sorrows.',
-      'My family really tries to help me.',
-      'I get the emotional help and support I need from my family.',
-      'I have a special person who is a real source of comfort to me.',
-      'My friends really try to help me.',
-      'I can count on my friends when things go wrong.',
-      'I can talk about my problems with my family.',
-      'I have friends with whom I can share my joys and sorrows.',
-      'There is a special person in my life who cares about my feelings.',
-      'My family is willing to help me make decisions.',
-      'I can talk about my problems with my friends.'
-    ]
-  }
+const EMPLOYMENT = ['בחופשת לידה','בחופשה ללא תשלום (חל"ת) אחרי חופשת הלידה','חזרתי לעבודה','עצמאית, וממשיכה לעבוד באופן חלקי במהלך החופשה','לא עבדתי לפני הלידה','אחר'];
+const PSS_LABELS = ['בכלל לא מסכימה','לא מסכימה','לא מתנגדת ולא מסכימה','מסכימה מעט','מסכימה מאוד'];
+const EPDS_OPTIONS = {
+  1: ['כפי שיכולתי תמיד','פחות מתמיד','הרבה פחות מתמיד','בכלל לא'],
+  2: ['כפי שיכולתי תמיד','פחות משהייתי רגילה','הרבה פחות משהייתי יכולה','כמעט בכלל לא'],
+  3: ['כן, רוב הזמן','כן, חלק מהזמן','לעתים רחוקות','אף פעם'],
+  4: ['בכלל לא','לעתים רחוקות','כן, לפעמים','כן, לעיתים קרובות מאוד'],
+  5: ['כן, לעתים קרובות','כן, לפעמים','לעתים רחוקות','בכלל לא'],
+  6: ['כן, לרוב לא יכולתי להתמודד בכלל','כן, לפעמים לא יכולתי להתמודד כפי שאני רגילה','לא, בדרך כלל התמודדתי (הסתדרתי) די טוב','לא, אני מתמודדת כמו תמיד'],
+  7: ['כן, בדרך כלל','כן, לפעמים','לעתים רחוקות','בכלל לא'],
+  8: ['כן, רוב הזמן','כן, לעתים קרובות','לעיתים רחוקות','בכלל לא'],
+  9: ['רוב הזמן','לעתים קרובות','רק מדי פעם','בכלל לא'],
+  10: ['כן, לעתים קרובות','לפעמים','כמעט ולא','בכלל לא']
 };
 
-let lang = 'he';
+const BLOCKS = [
+  {
+    title: 'שאלות סינון',
+    questions: [
+      { id: 'gender', kind: 'choice', text: 'מהו המגדר שלך?', options: ['אישה','גבר','אחר'], disq: v => v !== 1 },
+      { id: 'age', kind: 'num', text: 'מה גילך? (בשנים)', min: 18, max: 120 },
+      { id: 'residence', kind: 'choice', text: 'האם את מתגוררת בישראל?', options: ['כן','לא'], disq: v => v === 2 },
+      { id: 'babyAge', kind: 'num', text: 'מה גיל התינוק/ת שלך? (בחודשים)', min: 0, max: 12 }
+    ]
+  },
+  {
+    title: 'פרטים דמוגרפיים',
+    questions: [
+      { id: 'employment', kind: 'choice', text: 'מה המצב התעסוקתי שלך כיום?', options: EMPLOYMENT, other: 6 },
+      { id: 'leaveWeeks', kind: 'num', text: 'כמה שבועות את בחופשה עד היום?', min: 0, max: 200, show: a => [1,2,4].includes(a.employment) },
+      { id: 'returnWeeks', kind: 'num', text: 'כמה שבועות היית בחופשה לפני שחזרת לעבודה?', min: 0, max: 200, show: a => a.employment === 3 },
+      { id: 'workScope', kind: 'choice', text: 'מה היקף המשרה שלך?', options: ['משרה מלאה','משרה חלקית'], show: a => a.employment === 3 },
+      { id: 'diagnosed', kind: 'choice', text: 'האם אובחנת אי פעם בדיכאון על ידי איש/אשת מקצוע (רופא/ה, פסיכיאטר/ית או פסיכולוג/ית)?', options: ['כן','לא','מעדיפה לא לענות'] },
+      { id: 'firstChild', kind: 'choice', text: 'האם זה התינוק/ת הראשון/ה שלך?', options: ['כן','לא'] },
+      { id: 'prevPPD', kind: 'choice', text: 'האם חווית דיכאון אחרי לידה קודמת?', options: ['כן','לא','לא בטוחה','מעדיפה לא לענות'], show: a => a.firstChild === 2 },
+      { id: 'marital', kind: 'choice', text: 'מצב משפחתי:', options: ['נשואה','בזוגיות','רווקה','גרושה או פרודה','אלמנה','אחר'], other: 6 },
+      { id: 'children', kind: 'choice', text: 'מספר הילדים שלך (כולל התינוק/ת):', options: ['1','2','3','4 ומעלה'] },
+      { id: 'education', kind: 'choice', text: 'השכלה:', options: ['תיכונית','על-תיכונית או מקצועית','תואר ראשון','תואר שני ומעלה'] },
+      { id: 'preWork', kind: 'choice', text: 'לפני הלידה עבדת כ:', options: ['שכירה במשרה מלאה','שכירה במשרה חלקית','עצמאית','לא עבדתי'] }
+    ]
+  },
+  {
+    title: 'שאלון EPDS',
+    intro: 'השאלות הבאות עוסקות בהרגשתך במהלך השבוע האחרון. בכל שאלה, אנא סמני את התשובה המתארת בצורה הטובה ביותר את הרגשתך.',
+    questions: [
+      { id: 'epds1', kind: 'choice', text: 'במשך השבוע האחרון, הייתי מסוגלת לצחוק ולראות את הצד המצחיק של דברים', options: EPDS_OPTIONS[1] },
+      { id: 'epds2', kind: 'choice', text: 'במשך השבוע האחרון, ציפיתי בהנאה לדברים שיקרו', options: EPDS_OPTIONS[2] },
+      { id: 'epds3', kind: 'choice', text: 'במשך השבוע האחרון, האשמתי את עצמי שלא לצורך, כאשר דברים לא הסתדרו', options: EPDS_OPTIONS[3] },
+      { id: 'epds4', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי חרדה או דאגה ללא כל סיבה', options: EPDS_OPTIONS[4] },
+      { id: 'epds5', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי מפוחדת או מבוהלת ללא כל סיבה מוצדקת', options: EPDS_OPTIONS[5] },
+      { id: 'epds6', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי שהדברים קשים לי מדי', options: EPDS_OPTIONS[6] },
+      { id: 'epds7', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי כה אומללה, שהיה לי קשה לישון', options: EPDS_OPTIONS[7] },
+      { id: 'epds8', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי עצובה או אומללה (מצוברחת)', options: EPDS_OPTIONS[8] },
+      { id: 'epds9', kind: 'choice', text: 'במשך השבוע האחרון, הרגשתי כה אומללה, שבכיתי', options: EPDS_OPTIONS[9] },
+      { id: 'epds10', kind: 'choice', text: 'במשך השבוע האחרון, המחשבה לפגוע בעצמי עלתה בראשי', options: EPDS_OPTIONS[10] }
+    ]
+  },
+  {
+    title: 'שאלון שחיקה הורית (PBA)',
+    intro: 'צייני באיזו תדירות את מרגישה כל רגש, על ידי בחירה באחת האפשרויות המתארת בצורה הטובה ביותר את תדירות ההרגשה, מ-2 = מספר פעמים בשנה, עד ל-7 = כל יום. אם לא חשת מעולם רגש זה, בחרי ב-1 = כלל לא.',
+    questions: [
+      'אני מותשת עד כדי כך מתפקידי כאם, אפילו שינה לא תעזור לי להתאושש',
+      'אני מרגישה כאילו איבדתי את דרכי כאם',
+      'אני מרגישה מותשת לחלוטין מתפקידי כהורה',
+      'אין לי כל אנרגיה להשגיח על ילדי',
+      'אינני חושבת שאני האם הטובה עבור ילדי, כפי שהייתי בעבר',
+      'אינני יכולה לשאת יותר את תפקידי כאם',
+      'אני מרגישה שאינני מסוגלת יותר לשאת את המוטל עלי כאם',
+      'אני מרגישה שכשאני משגיחה על ילדי אני "פועלת על אוטומט"',
+      'אני באמת שחוקה כאמא',
+      'כשאני קמה בבוקר ובפניי יום נוסף עם ילדי, אני מרגישה מותשת עוד לפני שהתחלתי',
+      'אינני נהנית להיות עם ילדיי',
+      'כאם, אני מרגישה שאני לא יכולה להתמודד יותר',
+      'אני אומרת לעצמי שאני כבר לא אותה אמא שהייתי בעבר',
+      'אני עושה רק את מה שאני אמורה לעשות עבור ילדי, ולא יותר',
+      'תפקידי כאם גורם לאובדן כל משאביי',
+      'אינני יכולה עוד להמשיך להיות אמא',
+      'אני מתביישת באמא שנהייתי',
+      'אני כבר לא גאה בעצמי כאמא',
+      'יש לי רושם כי אני כבר לא עצמי, כשאני משגיחה על ילדי',
+      'אינני מסוגלת עוד להראות לילדי עד כמה אני אוהבת אותם',
+      'מתישה אותי המחשבה על כל מה שעלי לעשות עבור ילדי',
+      'חוץ מפעולות השגרה הרגילות (הסעות, שעת שינה, ארוחות), אינני מסוגלת לעשות עוד מאמץ עבור ילדי',
+      'אני במצב של הישרדות בתפקידי כאם'
+    ].map((text, i) => ({ id: 'pba' + (i + 1), kind: 'scale', text, n: 7, lo: 'כלל לא', hi: 'כל יום' }))
+  },
+  {
+    title: 'שאלון לחץ הורי',
+    intro: 'המשפטים הבאים מתארים רגשות ותפיסות לגבי החוויה של להיות הורה. חשבי על כל משפט במונחים של האופן שבו הקשר שלך עם הילד/ה שלך נראה בדרך כלל. אנא צייני באיזו מידה את מסכימה או לא מסכימה עם כל משפט.',
+    questions: [
+      'אני שמחה בתפקידי כהורה.',
+      'קיימים מעט מאוד דברים, אם בכלל, שלא אעשה בשביל ילדי אם יהיה בהם צורך.',
+      'לעיתים, הטיפול בילדי דורש ממני יותר זמן ואנרגיה ממה שיש לי לתת.',
+      'לפעמים אני דואגת אם אני עושה מספיק עבור הילד/ה שלי.',
+      'אני מרגישה קרובה לילד/ה שלי.',
+      'אני נהנית לבלות עם הילד/ה שלי.',
+      'הילד/ה שלי הוא/היא מקור חיבה חשוב עבורי.',
+      'הבאת ילדים לעולם גורם לי לאמץ זווית ראיה ודאית ואופטימית יותר לעתיד.',
+      'המקור העיקרי ללחץ בחיי הוא הילד/ים שלי.',
+      'הבאת ילד/ים לעולם משאירה לי מעט זמן וגמישות בחיי.',
+      'הבאת ילד/ים לעולם מהווה נטל כלכלי.',
+      'קשה לאזן בין אחריות שונה בגלל הילד/ים שלי.',
+      'לעיתים קרובות, ההתנהגות של הילד/ים שלי מביכה או מלחיצה אותי.',
+      'אם הייתי צריכה להתחיל מחדש, אולי הייתי מחליטה לא להביא ילדים לעולם.',
+      'אני מרגישה מוצפת מהאחריות להיות הורה.',
+      'להביא ילדים לעולם פירושו שיש לי מעט מדי אפשרויות ופחות מדי שליטה על חיי.',
+      'אני מרוצה כהורה.',
+      'אני מוצאת שהילד/ים שלי מעוררים בי הנאה.'
+    ].map((text, i) => ({ id: 'pss' + (i + 1), kind: 'likert', text, options: PSS_LABELS }))
+  },
+  {
+    title: 'שאלון אשמה הורית (GAPS)',
+    intro: 'שאלון זה נועד לבחון כיצד את חושבת ומרגישה לגבי היותך הורה. אנא קראי כל משפט בעיון, וסמני את המספר המתאר בצורה הטובה ביותר עד כמה את מסכימה עם כל משפט. אל תשקיעי זמן רב מדי בכל משפט. אנא אל תדלגי על אף תשובה. אין תשובות נכונות או לא נכונות.',
+    questions: [
+      'לעיתים קרובות אני חוששת שאינני הורה טובה כפי שאני אמורה להיות.',
+      'אני מרגישה רע אם אני מציבה את הצרכים שלי לפני הצרכים של הילד/ה שלי.',
+      'עליי להקדיש יותר זמן לילד/ה שלי.',
+      'אני מרגישה תחושות אשמה אם הילד/ה שלי נסער/ת כשאני עוזבת אותו/ה.',
+      'לעיתים קרובות אני מרגישה שזו אשמתי אם הילד/ה שלי נסער/ת.',
+      'אני מרגישה רע אם אינני עקבית בגידול הילד/ה שלי או בהצבת גבולות והטלת משמעת.',
+      'לעיתים קרובות אני חוששת שאינני מעניקה לילד/ה שלי מספיק אהבה ותשומת לב.',
+      'אני מרגישה תחושות אשמה כשאין לי את האנרגיה להיות מעורבת באופן מלא עם הילד/ה שלי.',
+      'אני מרגישה רע כשאינני נמצאת בבית או עם משפחתי.',
+      'עליי להיות מסוגלת לאזן טוב יותר בין העבודה לבין המשפחה.'
+    ].map((text, i) => ({ id: 'gaps' + (i + 1), kind: 'scale', text, n: 7, lo: 'בכלל לא מסכימה', hi: 'מסכימה מאוד' }))
+  },
+  {
+    title: 'שאלון תמיכה חברתית (MSPSS)',
+    intro: 'אנא צייני באיזו מידה כל אחד מהמשפטים הבאים מתאים למצבך כעת.',
+    questions: [
+      'יש אדם קרוב ללבי הנמצא בקרבתי כאשר אני נזקקת לו',
+      'יש אדם קרוב ללבי שאני יכולה לשתף בצער ושמחה',
+      'משפחתי מנסה באמת לעזור לי',
+      'אני מקבלת ממשפחתי את העזרה והתמיכה הרגשית שאני זקוקה לה',
+      'יש אדם קרוב ללבי המהווה לגביי מקור עידוד ממשי',
+      'חברים/חברות באמת מנסים לעזור לי',
+      'אני יכולה לסמוך על חברים/ות שלי כאשר מתעוררות בעיות',
+      'אני יכולה לשוחח על בעיותיי עם משפחתי',
+      'יש לי חברים/ות שאני יכולה לשתף אותם בשמחתי ובצערי',
+      'יש אדם קרוב ללבי שרגשותיי חשובים לו באמת',
+      'משפחתי מוכנה לעזור לי לקבל החלטות',
+      'אני יכולה לדבר על בעיותיי עם החברים/ות שלי'
+    ].map((text, i) => ({ id: 'mspss' + (i + 1), kind: 'scale', text, n: 7, lo: 'לא מתאים במידה רבה מאוד', hi: 'מתאים במידה רבה מאוד' }))
+  }
+];
+
+// שאלות שטוחות + מפה לפי מזהה
+const QUESTIONS = [];
+BLOCKS.forEach(b => b.questions.forEach(q => { QUESTIONS.push(q); }));
+const QMAP = {};
+QUESTIONS.forEach(q => { QMAP[q.id] = q; });
+
 const answers = {};
 const $ = id => document.getElementById(id);
 
-function setLang(newLang) {
-  lang = newLang;
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
-  document.title = t.title;
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
-  $('h1').textContent = t.h1;
-  $('consent').innerHTML = t.consent.map((p, i) =>
-    '<p' + (i === t.consent.length - 1 ? ' class="sig"' : '') + '>' + p + '</p>'
-  ).join('');
-  $('checkText').textContent = t.checkLabel;
-  $('next').textContent = t.next;
-  $('submit').textContent = t.submit;
-  $('thanksTitle').textContent = t.thanksTitle;
-  $('thanksText').textContent = t.thanksText;
-  buildItems();
-  update();
+// ---------- בנייה ----------
+function radioHTML(name, value, label) {
+  return '<label class="choice"><input type="radio" name="' + name + '" value="' + value + '"><span>' + label + '</span></label>';
 }
 
-function buildItems() {
-  const t = T[lang];
+function questionHTML(q, n) {
+  let body = '';
+  if (q.kind === 'choice') {
+    body = '<div class="choices">' + q.options.map((o, i) => {
+      const v = i + 1;
+      const otherInput = q.other === v
+        ? '<input type="text" class="other" data-other="' + q.id + '" placeholder="כתבי כאן">'
+        : '';
+      return radioHTML(q.id, v, o) + otherInput;
+    }).join('') + '</div>';
+  } else if (q.kind === 'likert') {
+    body = '<div class="choices">' + q.options.map((o, i) => radioHTML(q.id, i + 1, o)).join('') + '</div>';
+  } else if (q.kind === 'scale') {
+    const radios = [1,2,3,4,5,6,7].map(k =>
+      '<label class="opt"><input type="radio" name="' + q.id + '" value="' + k + '"><span>' + k + '</span></label>'
+    ).join('');
+    body = '<div class="opts">' + radios + '</div><div class="ends"><span>' + q.lo + '</span><span>' + q.hi + '</span></div>';
+  } else if (q.kind === 'num') {
+    body = '<input type="number" class="num-input" data-num="' + q.id + '" min="' + q.min + '" max="' + q.max + '" step="1" inputmode="numeric">' +
+           '<div class="err" data-err="' + q.id + '"></div>';
+  }
+  return '<div class="q"><span class="num-label">' + n + '.</span><span>' + q.text + '</span></div>' +
+         '<div class="scale">' + body + '</div>';
+}
+
+function buildPage() {
   const root = $('root');
   root.innerHTML = '';
-  const section = document.createElement('section');
-  section.className = 'survey';
-  section.innerHTML = '<p class="intro">' + t.intro + '</p><div class="legend">' + t.legend + '</div>';
-
-  t.items.forEach((text, i) => {
-    const qid = 'q' + (i + 1);
-    const item = document.createElement('div');
-    item.className = 'item';
-    item.dataset.qid = qid;
-    const radios = [1,2,3,4,5,6,7].map(k =>
-      '<label class="opt"><input type="radio" name="' + qid + '" value="' + k + '"' +
-      (answers[qid] === k ? ' checked' : '') + '><span>' + k + '</span></label>'
-    ).join('');
-    item.innerHTML =
-      '<div class="q"><span class="num">' + (i + 1) + '.</span><span>' + text + '</span></div>' +
-      '<div class="scale"><div class="opts">' + radios + '</div>' +
-      '<div class="ends"><span>' + t.endL + '</span><span>' + t.endR + '</span></div></div>';
-    section.appendChild(item);
+  let n = 0;
+  BLOCKS.forEach(b => {
+    const sec = document.createElement('section');
+    sec.className = 'survey';
+    sec.innerHTML = (b.title ? '<h2>' + b.title + '</h2>' : '') +
+                    (b.intro ? '<p class="intro">' + b.intro + '</p>' : '');
+    b.questions.forEach(q => {
+      n++;
+      const div = document.createElement('div');
+      div.className = 'item';
+      div.dataset.qid = q.id;
+      div.innerHTML = questionHTML(q, n);
+      sec.appendChild(div);
+      q.el = div;
+    });
+    root.appendChild(sec);
   });
-  root.appendChild(section);
 }
 
-function update() {
-  const t = T[lang];
-  const answered = Object.keys(answers).length;
-  const remaining = TOTAL - answered;
-  $('bar').style.width = (answered / TOTAL * 100) + '%';
-  $('count').textContent = t.count(remaining);
-  document.querySelectorAll('.item').forEach(item => {
-    item.classList.toggle('done', answers[item.dataset.qid] !== undefined);
-  });
-  $('msg').textContent = remaining > 0 ? t.msgMissing : t.msgAll;
+// ---------- מצב ----------
+function isVisible(q) {
+  return q.show ? q.show(answers) : true;
 }
 
+function isAnswered(q) {
+  const v = answers[q.id];
+  if (q.kind === 'num') return typeof v === 'number';
+  if (q.kind === 'choice' && q.other && v === q.other) {
+    return typeof answers[q.id + '_other'] === 'string' && answers[q.id + '_other'].trim() !== '';
+  }
+  return v !== undefined;
+}
+
+function refresh() {
+  let total = 0, answered = 0;
+  QUESTIONS.forEach(q => {
+    const vis = isVisible(q);
+    q.el.hidden = !vis;
+    if (vis) {
+      total++;
+      const ok = isAnswered(q);
+      if (ok) answered++;
+      q.el.classList.toggle('done', ok);
+    }
+  });
+  const remaining = total - answered;
+  $('bar').style.width = (total ? answered / total * 100 : 0) + '%';
+  $('count').textContent = remaining === 0 ? 'כל השאלות נענו'
+    : remaining === 1 ? 'נשארה שאלה אחת'
+    : 'נשארו ' + remaining + ' שאלות';
+  $('msg').textContent = remaining > 0 ? 'יש לענות על כל השאלות לפני השליחה.' : 'כל השאלות נענו. אפשר לשלוח.';
+}
+
+function showIneligible() {
+  $('screen1').hidden = true;
+  $('screen2').hidden = true;
+  $('screen4').hidden = false;
+  document.body.classList.remove('on-quiz');
+  window.scrollTo(0, 0);
+}
+
+// ---------- אירועים ----------
 $('root').addEventListener('change', e => {
-  if (e.target.name) {
-    answers[e.target.name] = Number(e.target.value);
-    update();
+  const t = e.target;
+  if (t.type === 'radio') {
+    const q = QMAP[t.name];
+    answers[q.id] = Number(t.value);
+    if (q.disq && q.disq(answers[q.id])) { showIneligible(); return; }
+    refresh();
   }
 });
 
-document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+$('root').addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.other) {
+    answers[t.dataset.other + '_other'] = t.value;
+    refresh();
+  } else if (t.dataset.num) {
+    const q = QMAP[t.dataset.num];
+    const raw = t.value.trim();
+    const v = raw === '' ? NaN : Number(raw);
+    const valid = Number.isInteger(v) && v >= q.min && v <= q.max;
+    if (valid) {
+      answers[q.id] = v;
+      q.el.querySelector('[data-err]').textContent = '';
+    } else {
+      delete answers[q.id];
+      q.el.querySelector('[data-err]').textContent = raw === '' ? '' : 'נא להזין מספר שלם בין ' + q.min + ' ל-' + q.max;
+    }
+    refresh();
+  }
+});
 
 const consentBox = $('consentBox');
 const next = $('next');
@@ -294,29 +436,35 @@ next.addEventListener('click', () => {
 });
 
 $('submit').addEventListener('click', () => {
-  const t = T[lang];
-  const missingId = Array.from({ length: TOTAL }, (_, i) => 'q' + (i + 1))
-    .find(qid => answers[qid] === undefined);
-  if (missingId) {
-    const item = document.querySelector('.item[data-qid="' + missingId + '"]');
-    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    item.classList.remove('flash');
-    void item.offsetWidth;
-    item.classList.add('flash');
-    $('msg').textContent = t.msgFlash;
+  const missing = QUESTIONS.find(q => isVisible(q) && !isAnswered(q));
+  if (missing) {
+    missing.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    missing.el.classList.remove('flash');
+    void missing.el.offsetWidth;
+    missing.el.classList.add('flash');
+    $('msg').textContent = 'נשארו שאלות ללא מענה. סומנה השאלה הראשונה שחסרה.';
     return;
   }
 
+  const payload = {};
+  QUESTIONS.forEach(q => {
+    if (!isVisible(q)) return;
+    payload[q.id] = answers[q.id];
+    if (q.kind === 'choice' && q.other && answers[q.id] === q.other) {
+      payload[q.id + '_other'] = answers[q.id + '_other'].trim();
+    }
+  });
+
   const submitBtn = $('submit');
   submitBtn.disabled = true;
-  $('msg').textContent = t.msgSending;
+  $('msg').textContent = 'שולחת...';
 
   // mode: 'no-cors' כי Apps Script לא מחזיר כותרות CORS. התשובה לא נקראת, ולכן מניחים הצלחה.
   fetch(SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ answers: answers, lang: lang, submittedAt: new Date().toISOString() })
+    body: JSON.stringify({ answers: payload, submittedAt: new Date().toISOString() })
   }).then(() => {
     $('screen2').hidden = true;
     $('screen3').hidden = false;
@@ -324,11 +472,12 @@ $('submit').addEventListener('click', () => {
     window.scrollTo(0, 0);
   }).catch(() => {
     submitBtn.disabled = false;
-    $('msg').textContent = t.msgFail;
+    $('msg').textContent = 'לא הצלחנו לשלוח את התשובות. נסי שוב.';
   });
 });
 
-setLang('he');
+buildPage();
+refresh();
 </script>
 </body>
 </html>
