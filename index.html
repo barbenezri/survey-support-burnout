@@ -8,10 +8,15 @@
 :root{--bg:#f4f6f5;--card:#fff;--ink:#1d2330;--muted:#5b6475;--accent:#2d7a5a;--accent-d:#236148;--line:#e3e7ee;--ok:#1f8a4c}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
-.wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
-.lang{display:flex;justify-content:center;gap:8px;margin:4px 0 12px}
-.lang button{width:auto;max-width:none;padding:6px 16px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
-.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin:0 -14px 8px;padding-inline:14px}
+.topbar-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lang-btn{width:auto;max-width:none;padding:7px 14px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;white-space:nowrap}
+.lang-btn:hover:not(:disabled){background:#f3f7f5}
+.count{display:none;font-size:14px;color:var(--muted)}
+.bar-wrap{display:none;height:8px;background:#dfe5ee;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar-wrap>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+body.on-quiz .count,body.on-quiz .bar-wrap{display:block}
 .hero{border-radius:16px;overflow:hidden;margin:4px 0 16px;background:#dfe9e4}
 .hero svg{display:block;width:100%;height:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px}
@@ -24,10 +29,6 @@ h1{font-size:1.5rem;margin:0 0 12px;line-height:1.35}
 button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 26px;font-size:16px;cursor:pointer;width:100%;max-width:320px}
 button:hover:not(:disabled){background:var(--accent-d)}
 button:disabled{opacity:.45;cursor:not-allowed}
-.progress{position:sticky;top:0;background:var(--bg);padding:10px 0 8px;z-index:2}
-.bar{height:8px;background:#dfe5ee;border-radius:99px;overflow:hidden}
-.bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
-.count{font-size:14px;color:var(--muted);margin-top:6px}
 section.survey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
 .intro{color:var(--muted);margin:0 0 10px;font-size:15px}
 .legend{font-size:14px;color:var(--muted);background:#f3f7f5;border-radius:10px;padding:10px 12px;margin:8px 0 4px}
@@ -59,12 +60,16 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" data-lang="he" class="on">עברית</button>
-    <button type="button" data-lang="en">English</button>
+<div class="topbar">
+  <div class="topbar-row">
+    <span class="count" id="count"></span>
+    <button type="button" class="lang-btn" id="langBtn"></button>
   </div>
+  <div class="bar-wrap"><span id="bar"></span></div>
+</div>
+
+<div class="wrap">
 
   <div id="screen1">
     <div class="hero" aria-hidden="true">
@@ -92,11 +97,6 @@ section.survey{background:var(--card);border:1px solid var(--line);border-radius
   </div>
 
   <div id="screen2" hidden>
-    <div class="progress">
-      <div class="bar"><span id="bar"></span></div>
-      <div class="count" id="count"></div>
-    </div>
-
     <div id="root"></div>
 
     <div class="submit">
@@ -122,6 +122,7 @@ const TOTAL = 12;
 const T = {
   he: {
     title: 'תמיכה חברתית ושחיקה הורית — שאלון מחקר',
+    langName: '🇮🇱 עברית',
     h1: 'תמיכה חברתית ושחיקה הורית',
     consent: [
       'שלום רב,',
@@ -139,7 +140,7 @@ const T = {
     legend: '1 = לא מתאים במידה רבה מאד · 7 = מתאים במידה רבה מאד',
     endL: 'לא מתאים במידה רבה מאד',
     endR: 'מתאים במידה רבה מאד',
-    count: (a, n) => 'נענו ' + a + ' מתוך ' + n + ' היגדים',
+    count: r => r === 0 ? 'כל השאלות נענו' : r === 1 ? 'נשארה שאלה אחת' : 'נשארו ' + r + ' שאלות',
     submit: 'שליחה',
     msgMissing: 'יש לענות על כל ההיגדים לפני השליחה.',
     msgAll: 'כל ההיגדים נענו. אפשר לשלוח.',
@@ -165,6 +166,7 @@ const T = {
   },
   en: {
     title: 'Social Support and Parental Burnout — Research Questionnaire',
+    langName: '🇬🇧 English',
     h1: 'Social Support and Parental Burnout',
     consent: [
       'Hello,',
@@ -182,7 +184,7 @@ const T = {
     legend: '1 = Does not fit me at all · 7 = Fits me very well',
     endL: 'Does not fit me at all',
     endR: 'Fits me very well',
-    count: (a, n) => 'Answered ' + a + ' of ' + n + ' items',
+    count: r => r === 0 ? 'All questions answered' : r === 1 ? '1 question left' : r + ' questions left',
     submit: 'Submit',
     msgMissing: 'Please answer all items before submitting.',
     msgAll: 'All items answered. You can submit.',
@@ -218,6 +220,7 @@ function setLang(newLang) {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.title = t.title;
+  $('langBtn').textContent = t.langName;
   $('h1').textContent = t.h1;
   $('consent').innerHTML = t.consent.map((p, i) =>
     '<p' + (i === t.consent.length - 1 ? ' class="sig"' : '') + '>' + p + '</p>'
@@ -227,9 +230,6 @@ function setLang(newLang) {
   $('submit').textContent = t.submit;
   $('thanksTitle').textContent = t.thanksTitle;
   $('thanksText').textContent = t.thanksText;
-  document.querySelectorAll('.lang button').forEach(b =>
-    b.classList.toggle('on', b.dataset.lang === lang)
-  );
   buildItems();
   update();
 }
@@ -263,12 +263,13 @@ function buildItems() {
 function update() {
   const t = T[lang];
   const answered = Object.keys(answers).length;
+  const remaining = TOTAL - answered;
   $('bar').style.width = (answered / TOTAL * 100) + '%';
-  $('count').textContent = t.count(answered, TOTAL);
+  $('count').textContent = t.count(remaining);
   document.querySelectorAll('.item').forEach(item => {
     item.classList.toggle('done', answers[item.dataset.qid] !== undefined);
   });
-  $('msg').textContent = answered < TOTAL ? t.msgMissing : t.msgAll;
+  $('msg').textContent = remaining > 0 ? t.msgMissing : t.msgAll;
 }
 
 $('root').addEventListener('change', e => {
@@ -278,9 +279,7 @@ $('root').addEventListener('change', e => {
   }
 });
 
-document.querySelectorAll('.lang button').forEach(b =>
-  b.addEventListener('click', () => setLang(b.dataset.lang))
-);
+$('langBtn').addEventListener('click', () => setLang(lang === 'he' ? 'en' : 'he'));
 
 const consentBox = $('consentBox');
 const next = $('next');
@@ -288,6 +287,7 @@ consentBox.addEventListener('change', () => { next.disabled = !consentBox.checke
 next.addEventListener('click', () => {
   $('screen1').hidden = true;
   $('screen2').hidden = false;
+  document.body.classList.add('on-quiz');
   window.scrollTo(0, 0);
 });
 
@@ -318,6 +318,7 @@ $('submit').addEventListener('click', () => {
   }).then(() => {
     $('screen2').hidden = true;
     $('screen3').hidden = false;
+    document.body.classList.remove('on-quiz');
     window.scrollTo(0, 0);
   }).catch(() => {
     submitBtn.disabled = false;
