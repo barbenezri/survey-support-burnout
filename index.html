@@ -9,6 +9,9 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 40px}
+.lang{display:flex;justify-content:center;gap:8px;margin:4px 0 12px}
+.lang button{width:auto;max-width:none;padding:6px 16px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.lang button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
 .hero{border-radius:16px;overflow:hidden;margin:4px 0 16px;background:#dfe9e4}
 .hero svg{display:block;width:100%;height:auto}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;margin-bottom:16px}
@@ -26,11 +29,6 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
 .count{font-size:14px;color:var(--muted);margin-top:6px}
 section.survey{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:16px 0}
-section.survey h2{font-size:1.2rem;margin:0 0 6px}
-section.survey + section.survey{margin-top:0;border-top:0;border-radius:0 0 14px 14px}
-section.survey:has(+ section.survey){border-bottom:0;border-radius:14px 14px 0 0;margin-bottom:0}
-h2:empty{display:none}
-.intro:empty{display:none}
 .intro{color:var(--muted);margin:0 0 10px;font-size:15px}
 .legend{font-size:14px;color:var(--muted);background:#f3f7f5;border-radius:10px;padding:10px 12px;margin:8px 0 4px}
 .item{padding:16px 0;border-top:1px solid var(--line)}
@@ -42,7 +40,6 @@ h2:empty{display:none}
 .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);gap:8px;margin-top:2px}
 .submit{margin-top:22px;text-align:center}
 .msg{margin-top:12px;font-size:15px;color:var(--muted)}
-.thanks{display:none;background:#e9f7ef;border:1px solid #bfe5cf;color:#17653a;border-radius:12px;padding:16px;margin-top:16px;text-align:center}
 [hidden]{display:none !important}
 @keyframes flash{0%,100%{background:transparent}50%{background:#fff3c4}}
 .item.flash{animation:flash 3s ease 1;border-radius:10px}
@@ -64,6 +61,11 @@ h2:empty{display:none}
 <body>
 <div class="wrap">
 
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="he" class="on">עברית</button>
+    <button type="button" data-lang="en">English</button>
+  </div>
+
   <div id="screen1">
     <div class="hero" aria-hidden="true">
       <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMid slice">
@@ -75,33 +77,17 @@ h2:empty{display:none}
     </div>
 
     <div class="card">
-      <h1>תמיכה חברתית ושחיקה הורית</h1>
-      <div class="consent">
-        <p>שלום רב,</p>
-        <p>שמי [שם], ואני סטודנט/ית לתואר שני ב[שם האוניברסיטה].</p>
-        <p>במסגרת עבודת התזה שלי אני עורך/ת מחקר העוסק ב[נושא המחקר].</p>
-        <p>ההשתתפות כוללת מילוי שאלון אנונימי, הנמשך כ-[מספר] דקות.</p>
-        <p>ההשתתפות היא התנדבותית, וניתן להפסיק את מילוי השאלון בכל שלב.</p>
-        <p>המידע ישמש לצורכי מחקר בלבד, והתוצאות יוצגו בצורה מצטברת וללא פרטים מזהים.</p>
-        <p>אין תשובות נכונות או שגויות. אנא השיבו בכנות ובהתאם לחוויתכם האישית.</p>
-        <p class="sig">תודה רבה על השתתפותכם :)</p>
-      </div>
+      <h1 id="h1"></h1>
+      <div class="consent" id="consent"></div>
 
       <label class="check">
-        <input type="checkbox" id="consent">
-        <span>קראתי את המידע המופיע לעיל, הבנתי שההשתתפות במחקר היא התנדבותית ושבאפשרותי להפסיק את השתתפותי בכל שלב. אני מסכים/ה להשתתף במחקר.</span>
+        <input type="checkbox" id="consentBox">
+        <span id="checkText"></span>
       </label>
 
       <div class="btn-row">
-        <button id="next" disabled>הדף הבא ›</button>
+        <button id="next" disabled></button>
       </div>
-    </div>
-  </div>
-
-  <div id="screen3" hidden>
-    <div class="card">
-      <h1>תודה על מענה השאלון!</h1>
-      <p>התשובות שלך נשמרו. תודה רבה על ההשתתפות.</p>
     </div>
   </div>
 
@@ -114,27 +100,54 @@ h2:empty{display:none}
     <div id="root"></div>
 
     <div class="submit">
-      <button id="submit">שליחה</button>
-      <div class="msg" id="msg">יש לענות על כל ההיגדים לפני השליחה.</div>
+      <button id="submit"></button>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <div id="screen3" hidden>
+    <div class="card">
+      <h1 id="thanksTitle"></h1>
+      <p id="thanksText"></p>
     </div>
   </div>
 
 </div>
 
 <script>
-// כתובת ה-Web App של Google Apps Script (ראה README). חובה להחליף לפני פרסום.
+// כתובת ה-Web App של Google Apps Script (ראה README).
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw305Mh0nGGJOsiFPi8pplYgevvKGnGGrtwWdBe5YTizJycsqF3NeWu5L81QHOaX24oPA/exec';
+const TOTAL = 12;
 
-const AGREE_L = 'לא מתאים במידה רבה מאד';
-const AGREE_R = 'מתאים במידה רבה מאד';
-const FREQ = ['כלל לא','מספר פעמים בשנה','פעם בחודש או פחות','מספר פעמים בחודש','פעם בשבוע','מספר פעמים בשבוע','כל יום'];
-
-const sections = [
-  {
-    title: '',
+const T = {
+  he: {
+    title: 'תמיכה חברתית ושחיקה הורית — שאלון מחקר',
+    h1: 'תמיכה חברתית ושחיקה הורית',
+    consent: [
+      'שלום רב,',
+      'שמי [שם], ואני סטודנט/ית לתואר שני ב[שם האוניברסיטה].',
+      'במסגרת עבודת התזה שלי אני עורך/ת מחקר העוסק ב[נושא המחקר].',
+      'ההשתתפות כוללת מילוי שאלון אנונימי, הנמשך כ-[מספר] דקות.',
+      'ההשתתפות היא התנדבותית, וניתן להפסיק את מילוי השאלון בכל שלב.',
+      'המידע ישמש לצורכי מחקר בלבד, והתוצאות יוצגו בצורה מצטברת וללא פרטים מזהים.',
+      'אין תשובות נכונות או שגויות. אנא השיבו בכנות ובהתאם לחוויתכם האישית.',
+      'תודה רבה על השתתפותכם :)'
+    ],
+    checkLabel: 'קראתי את המידע המופיע לעיל, הבנתי שההשתתפות במחקר היא התנדבותית ושבאפשרותי להפסיק את השתתפותי בכל שלב. אני מסכים/ה להשתתף במחקר.',
+    next: 'הדף הבא ›',
     intro: 'אנא ציין/י באיזו מידה כל אחד מהמשפטים הבאים מתאים למצבך כעת. התשובות האפשריות נעות בין 7 - ההתאמה הרבה ביותר למשפט הנתון, לבין 1 - כלל לא מתאים להרגשתך.',
-    legend: '<div class="legend">1 = ' + AGREE_L + ' · 7 = ' + AGREE_R + '</div>',
-    mode: 'agree',
+    legend: '1 = לא מתאים במידה רבה מאד · 7 = מתאים במידה רבה מאד',
+    endL: 'לא מתאים במידה רבה מאד',
+    endR: 'מתאים במידה רבה מאד',
+    count: (a, n) => 'נענו ' + a + ' מתוך ' + n + ' היגדים',
+    submit: 'שליחה',
+    msgMissing: 'יש לענות על כל ההיגדים לפני השליחה.',
+    msgAll: 'כל ההיגדים נענו. אפשר לשלוח.',
+    msgFlash: 'נשארו היגדים ללא מענה. סומן ההיגד הראשון שחסר.',
+    msgSending: 'שולח...',
+    msgFail: 'לא הצלחנו לשלוח את התשובות. נסה שוב.',
+    thanksTitle: 'תודה על מענה השאלון!',
+    thanksText: 'התשובות שלך נשמרו. תודה רבה על ההשתתפות.',
     items: [
       'יש אדם קרוב ללבי הנמצא בקרבתי כאשר אני נזקק/ת לו',
       'יש אדם קרוב ללבי שאני יכול/ה לשתף בצער ושמחה',
@@ -149,101 +162,170 @@ const sections = [
       'משפחתי מוכנה לעזור לי לקבל החלטות',
       'אני יכול/ה לדבר על בעיותיי עם החברים/ות שלי'
     ]
+  },
+  en: {
+    title: 'Social Support and Parental Burnout — Research Questionnaire',
+    h1: 'Social Support and Parental Burnout',
+    consent: [
+      'Hello,',
+      'My name is [name], and I am a master\'s student at [university].',
+      'As part of my thesis, I am conducting research on [research topic].',
+      'Participation involves completing an anonymous questionnaire that takes about [number] minutes.',
+      'Participation is voluntary, and you may stop at any time.',
+      'The data will be used for research purposes only, and results will be presented in aggregate form without identifying details.',
+      'There are no right or wrong answers. Please answer honestly, according to your personal experience.',
+      'Thank you very much for taking part :)'
+    ],
+    checkLabel: 'I have read the information above, I understand that participation is voluntary and that I may withdraw at any time. I agree to take part in the study.',
+    next: 'Next ›',
+    intro: 'Please indicate to what extent each of the following statements currently fits your situation. Answers range from 7 - fits me very well, to 1 - does not fit me at all.',
+    legend: '1 = Does not fit me at all · 7 = Fits me very well',
+    endL: 'Does not fit me at all',
+    endR: 'Fits me very well',
+    count: (a, n) => 'Answered ' + a + ' of ' + n + ' items',
+    submit: 'Submit',
+    msgMissing: 'Please answer all items before submitting.',
+    msgAll: 'All items answered. You can submit.',
+    msgFlash: 'Some items are unanswered. The first unanswered item is highlighted.',
+    msgSending: 'Sending...',
+    msgFail: 'We could not send your answers. Please try again.',
+    thanksTitle: 'Thank you for completing the questionnaire!',
+    thanksText: 'Your answers have been saved. Thank you very much for taking part.',
+    items: [
+      'There is a special person who is around when I am in need.',
+      'There is a special person with whom I can share my joys and sorrows.',
+      'My family really tries to help me.',
+      'I get the emotional help and support I need from my family.',
+      'I have a special person who is a real source of comfort to me.',
+      'My friends really try to help me.',
+      'I can count on my friends when things go wrong.',
+      'I can talk about my problems with my family.',
+      'I have friends with whom I can share my joys and sorrows.',
+      'There is a special person in my life who cares about my feelings.',
+      'My family is willing to help me make decisions.',
+      'I can talk about my problems with my friends.'
+    ]
   }
-];
+};
 
-const root = document.getElementById('root');
-const items = [];
-let n = 0;
+let lang = 'he';
+const answers = {};
+const $ = id => document.getElementById(id);
 
-sections.forEach(sec => {
-  const el = document.createElement('section');
-  el.className = 'survey';
-  el.innerHTML = '<h2>' + sec.title + '</h2><p class="intro">' + sec.intro + '</p>' + sec.legend;
-  sec.items.forEach((text) => {
-    n++;
-    const id = 'q' + n;
-    const item = document.createElement('div');
-    item.className = 'item';
-    item.dataset.touched = '0';
-    item.dataset.qid = id;
-    const radios = [1,2,3,4,5,6,7].map(k =>
-      '<label class="opt"><input type="radio" name="' + id + '" value="' + k + '"><span>' + k + '</span></label>'
-    ).join('');
-    const ends = sec.mode === 'agree'
-      ? '<div class="ends"><span>' + AGREE_L + '</span><span>' + AGREE_R + '</span></div>'
-      : '<div class="ends"><span>' + FREQ[0] + '</span><span>' + FREQ[6] + '</span></div>';
-    item.innerHTML =
-      '<div class="q"><span class="num">' + n + '.</span><span>' + text + '</span></div>' +
-      '<div class="scale"><div class="opts">' + radios + '</div>' + ends + '</div>';
-    item.addEventListener('change', () => {
-      item.dataset.touched = '1';
-      item.classList.add('done');
-      update();
-    });
-    el.appendChild(item);
-    items.push(item);
-  });
-  root.appendChild(el);
-});
-
-function update() {
-  const answered = items.filter(i => i.dataset.touched === '1').length;
-  const total = items.length;
-  document.getElementById('bar').style.width = (answered / total * 100) + '%';
-  document.getElementById('count').textContent = 'נענו ' + answered + ' מתוך ' + total + ' היגדים';
-  document.getElementById('msg').textContent = answered < total
-    ? 'יש לענות על כל ההיגדים לפני השליחה.'
-    : 'כל ההיגדים נענו. אפשר לשלוח.';
+function setLang(newLang) {
+  lang = newLang;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+  document.title = t.title;
+  $('h1').textContent = t.h1;
+  $('consent').innerHTML = t.consent.map((p, i) =>
+    '<p' + (i === t.consent.length - 1 ? ' class="sig"' : '') + '>' + p + '</p>'
+  ).join('');
+  $('checkText').textContent = t.checkLabel;
+  $('next').textContent = t.next;
+  $('submit').textContent = t.submit;
+  $('thanksTitle').textContent = t.thanksTitle;
+  $('thanksText').textContent = t.thanksText;
+  document.querySelectorAll('.lang button').forEach(b =>
+    b.classList.toggle('on', b.dataset.lang === lang)
+  );
+  buildItems();
+  update();
 }
 
-const consent = document.getElementById('consent');
-const next = document.getElementById('next');
-consent.addEventListener('change', () => { next.disabled = !consent.checked; });
+function buildItems() {
+  const t = T[lang];
+  const root = $('root');
+  root.innerHTML = '';
+  const section = document.createElement('section');
+  section.className = 'survey';
+  section.innerHTML = '<p class="intro">' + t.intro + '</p><div class="legend">' + t.legend + '</div>';
+
+  t.items.forEach((text, i) => {
+    const qid = 'q' + (i + 1);
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.dataset.qid = qid;
+    const radios = [1,2,3,4,5,6,7].map(k =>
+      '<label class="opt"><input type="radio" name="' + qid + '" value="' + k + '"' +
+      (answers[qid] === k ? ' checked' : '') + '><span>' + k + '</span></label>'
+    ).join('');
+    item.innerHTML =
+      '<div class="q"><span class="num">' + (i + 1) + '.</span><span>' + text + '</span></div>' +
+      '<div class="scale"><div class="opts">' + radios + '</div>' +
+      '<div class="ends"><span>' + t.endL + '</span><span>' + t.endR + '</span></div></div>';
+    section.appendChild(item);
+  });
+  root.appendChild(section);
+}
+
+function update() {
+  const t = T[lang];
+  const answered = Object.keys(answers).length;
+  $('bar').style.width = (answered / TOTAL * 100) + '%';
+  $('count').textContent = t.count(answered, TOTAL);
+  document.querySelectorAll('.item').forEach(item => {
+    item.classList.toggle('done', answers[item.dataset.qid] !== undefined);
+  });
+  $('msg').textContent = answered < TOTAL ? t.msgMissing : t.msgAll;
+}
+
+$('root').addEventListener('change', e => {
+  if (e.target.name) {
+    answers[e.target.name] = Number(e.target.value);
+    update();
+  }
+});
+
+document.querySelectorAll('.lang button').forEach(b =>
+  b.addEventListener('click', () => setLang(b.dataset.lang))
+);
+
+const consentBox = $('consentBox');
+const next = $('next');
+consentBox.addEventListener('change', () => { next.disabled = !consentBox.checked; });
 next.addEventListener('click', () => {
-  document.getElementById('screen1').hidden = true;
-  document.getElementById('screen2').hidden = false;
+  $('screen1').hidden = true;
+  $('screen2').hidden = false;
   window.scrollTo(0, 0);
 });
 
-document.getElementById('submit').addEventListener('click', () => {
-  const missing = items.find(el => el.dataset.touched !== '1');
-  if (missing) {
-    missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    missing.classList.remove('flash');
-    void missing.offsetWidth;
-    missing.classList.add('flash');
-    document.getElementById('msg').textContent = 'נשארו היגדים ללא מענה. סומן ההיגד הראשון שחסר.';
+$('submit').addEventListener('click', () => {
+  const t = T[lang];
+  const missingId = Array.from({ length: TOTAL }, (_, i) => 'q' + (i + 1))
+    .find(qid => answers[qid] === undefined);
+  if (missingId) {
+    const item = document.querySelector('.item[data-qid="' + missingId + '"]');
+    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    item.classList.remove('flash');
+    void item.offsetWidth;
+    item.classList.add('flash');
+    $('msg').textContent = t.msgFlash;
     return;
   }
 
-  const answers = {};
-  items.forEach(item => {
-    const checked = item.querySelector('input:checked');
-    answers[item.dataset.qid] = Number(checked.value);
-  });
-
-  const submitBtn = document.getElementById('submit');
+  const submitBtn = $('submit');
   submitBtn.disabled = true;
-  document.getElementById('msg').textContent = 'שולח...';
+  $('msg').textContent = t.msgSending;
 
   // mode: 'no-cors' כי Apps Script לא מחזיר כותרות CORS. התשובה לא נקראת, ולכן מניחים הצלחה.
   fetch(SCRIPT_URL, {
     method: 'POST',
     mode: 'no-cors',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({ answers: answers, submittedAt: new Date().toISOString() })
+    body: JSON.stringify({ answers: answers, lang: lang, submittedAt: new Date().toISOString() })
   }).then(() => {
-    document.getElementById('screen2').hidden = true;
-    document.getElementById('screen3').hidden = false;
+    $('screen2').hidden = true;
+    $('screen3').hidden = false;
     window.scrollTo(0, 0);
   }).catch(() => {
     submitBtn.disabled = false;
-    document.getElementById('msg').textContent = 'לא הצלחנו לשלוח את התשובות. נסה שוב.';
+    $('msg').textContent = t.msgFail;
   });
 });
 
-update();
+setLang('he');
 </script>
 </body>
 </html>
