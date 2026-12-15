@@ -56,6 +56,10 @@ section.survey h2{font-size:1.2rem;margin:0 0 6px}
 .opt input:checked + span{color:var(--ink);font-weight:700}
 .submit{margin-top:22px;text-align:center}
 .msg{margin-top:12px;font-size:15px;color:var(--muted)}
+.nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.nav button{width:auto;min-width:140px;max-width:none}
+button.secondary{background:#fff;color:var(--accent);border:2px solid var(--accent)}
+button.secondary:hover:not(:disabled){background:#f3f7f5}
 [hidden]{display:none !important}
 @keyframes flash{0%,100%{background:transparent}50%{background:#fff3c4}}
 .item.flash{animation:flash 3s ease 1;border-radius:10px}
@@ -121,7 +125,10 @@ section.survey h2{font-size:1.2rem;margin:0 0 6px}
     <div id="root"></div>
 
     <div class="submit">
-      <button id="submit">שליחה</button>
+      <div class="nav">
+        <button id="prev" class="secondary" hidden>הקודם</button>
+        <button id="submit">הבא ›</button>
+      </div>
       <div class="msg" id="msg"></div>
     </div>
   </div>
@@ -171,12 +178,7 @@ const BLOCKS = [
       { id: 'isMother', kind: 'choice', text: 'האם את האם של התינוק/ת?', options: ['כן','לא'], disq: v => v === 2 },
       { id: 'age', kind: 'num', text: 'מה גילך? (בשנים)', min: 18, max: 120 },
       { id: 'residence', kind: 'choice', text: 'האם את מתגוררת בישראל?', options: ['כן','לא'], disq: v => v === 2 },
-      { id: 'babyAge', kind: 'num', text: 'מה גיל התינוק/ת שלך? (בחודשים)', min: 0, max: 12 }
-    ]
-  },
-  {
-    title: '',
-    questions: [
+      { id: 'babyAge', kind: 'num', text: 'מה גיל התינוק/ת שלך? (בחודשים)', min: 0, max: 12 },
       { id: 'employment', kind: 'choice', text: 'מה המצב התעסוקתי שלך כיום?', options: EMPLOYMENT, other: 4 },
       { id: 'leaveWeeks', kind: 'num', text: 'כמה שבועות את בחופשה עד היום?', min: 0, max: 200, show: a => a.employment === 1 },
       { id: 'returnWeeks', kind: 'num', text: 'כמה שבועות היית בחופשה לפני שחזרת לעבודה?', min: 0, max: 200, show: a => a.employment === 2 },
@@ -334,13 +336,18 @@ function questionHTML(q, n) {
          '<div class="scale">' + body + '</div>';
 }
 
+let pageEls = [];
+let pageIdx = 0;
+
 function buildPage() {
   const root = $('root');
   root.innerHTML = '';
+  pageEls = [];
   let n = 0;
   BLOCKS.forEach(b => {
     const sec = document.createElement('section');
     sec.className = 'survey';
+    sec.hidden = true;
     sec.innerHTML = (b.title ? '<h2>' + b.title + '</h2>' : '') +
                     (b.intro ? '<p class="intro">' + b.intro + '</p>' : '');
     b.questions.forEach(q => {
@@ -353,7 +360,24 @@ function buildPage() {
       q.el = div;
     });
     root.appendChild(sec);
+    pageEls.push(sec);
   });
+}
+
+function showPage(i) {
+  pageIdx = i;
+  pageEls.forEach((el, k) => { el.hidden = k !== i; });
+  $('prev').hidden = i === 0;
+  $('submit').textContent = i === pageEls.length - 1 ? 'שליחה' : 'הבא ›';
+  window.scrollTo(0, 0);
+  refresh();
+}
+
+function flashQuestion(q) {
+  q.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  q.el.classList.remove('flash');
+  void q.el.offsetWidth;
+  q.el.classList.add('flash');
 }
 
 // ---------- מצב ----------
@@ -445,16 +469,30 @@ next.addEventListener('click', () => {
   $('screen1').hidden = true;
   $('screen2').hidden = false;
   document.body.classList.add('on-quiz');
-  window.scrollTo(0, 0);
+  showPage(0);
+});
+
+$('prev').addEventListener('click', () => {
+  if (pageIdx > 0) showPage(pageIdx - 1);
 });
 
 $('submit').addEventListener('click', () => {
+  const missingHere = BLOCKS[pageIdx].questions.find(q => isVisible(q) && !isAnswered(q));
+  if (missingHere) {
+    flashQuestion(missingHere);
+    $('msg').textContent = 'נשארו שאלות ללא מענה בעמוד הזה. סומנה השאלה הראשונה שחסרה.';
+    return;
+  }
+  if (pageIdx < pageEls.length - 1) {
+    showPage(pageIdx + 1);
+    return;
+  }
+
   const missing = QUESTIONS.find(q => isVisible(q) && !isAnswered(q));
   if (missing) {
-    missing.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    missing.el.classList.remove('flash');
-    void missing.el.offsetWidth;
-    missing.el.classList.add('flash');
+    const idx = BLOCKS.findIndex(b => b.questions.includes(missing));
+    showPage(idx);
+    flashQuestion(missing);
     $('msg').textContent = 'נשארו שאלות ללא מענה. סומנה השאלה הראשונה שחסרה.';
     return;
   }
