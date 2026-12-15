@@ -452,18 +452,19 @@ function flagSVG(kind) {
   if (kind === 'il') {
     return '<svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff" stroke="#c9d1e0"/><rect y="6" width="60" height="5" fill="#0038b8"/><rect y="29" width="60" height="5" fill="#0038b8"/><path d="M30 12 L38 26 L22 26 Z M30 28 L22 14 L38 14 Z" fill="none" stroke="#0038b8" stroke-width="2"/></svg>';
   }
-  let stripes = '';
-  for (let i = 0; i < 13; i++) {
-    stripes += '<rect y="' + (i * 40 / 13) + '" width="60" height="' + (40 / 13) + '" fill="' + (i % 2 ? '#fff' : '#b22234') + '"/>';
-  }
-  return '<svg width="24" height="16" viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#fff"/>' + stripes + '<rect width="26" height="21.5" fill="#3c3b6e"/></svg>';
+  // דגל בריטניה (Union Jack)
+  return '<svg width="24" height="12" viewBox="0 0 60 30" aria-hidden="true"><rect width="60" height="30" fill="#012169"/>' +
+    '<path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>' +
+    '<path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>' +
+    '<path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/>' +
+    '<path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg>';
 }
 
 function renderLangButton() {
   const btn = $('langBtn');
   // הכפתור מציג את השפה שאליה עוברים, לא את השפה של העמוד
   btn.innerHTML = lang === 'he'
-    ? flagSVG('us') + '<span>English</span>'
+    ? flagSVG('uk') + '<span>English</span>'
     : flagSVG('il') + '<span>עברית</span>';
   btn.setAttribute('aria-label', lang === 'he' ? 'Switch to English' : 'החלפה לעברית');
 }
