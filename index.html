@@ -168,6 +168,7 @@ const BLOCKS = [
   {
     title: 'שאלות סינון',
     questions: [
+      { id: 'isMother', kind: 'choice', text: 'האם את האם של התינוק/ת?', options: ['כן','לא'], disq: v => v === 2 },
       { id: 'gender', kind: 'choice', text: 'מהו המגדר שלך?', options: ['אישה','גבר','אחר'], disq: v => v !== 1 },
       { id: 'age', kind: 'num', text: 'מה גילך? (בשנים)', min: 18, max: 120 },
       { id: 'residence', kind: 'choice', text: 'האם את מתגוררת בישראל?', options: ['כן','לא'], disq: v => v === 2 },
