@@ -256,7 +256,7 @@ const BLOCKS = [
       'להביא ילדים לעולם פירושו שיש לי מעט מדי אפשרויות ופחות מדי שליטה על חיי.',
       'אני מרוצה כהורה.',
       'אני מוצאת שהילד/ים שלי מעוררים בי הנאה.'
-    ].map((text, i) => ({ id: 'pss' + (i + 1), kind: 'likert', text, options: PSS_LABELS }))
+    ].map((text, i) => ({ id: 'pss' + (i + 1), kind: 'scale', text, n: 5, lo: 'בכלל לא מסכימה', mid: 'לא מתנגדת ולא מסכימה', hi: 'מסכימה מאוד' }))
   },
   {
     title: 'שאלון אשמה הורית (GAPS)',
@@ -321,10 +321,11 @@ function questionHTML(q, n) {
   } else if (q.kind === 'likert') {
     body = '<div class="choices">' + q.options.map((o, i) => radioHTML(q.id, i + 1, o)).join('') + '</div>';
   } else if (q.kind === 'scale') {
-    const radios = [1,2,3,4,5,6,7].map(k =>
+    const radios = Array.from({ length: q.n }, (_, i) => i + 1).map(k =>
       '<label class="opt"><input type="radio" name="' + q.id + '" value="' + k + '"><span>' + k + '</span></label>'
     ).join('');
-    body = '<div class="opts">' + radios + '</div><div class="ends"><span>' + q.lo + '</span><span>' + q.hi + '</span></div>';
+    const mid = q.mid ? '<span>' + q.mid + '</span>' : '';
+    body = '<div class="opts">' + radios + '</div><div class="ends"><span>' + q.lo + '</span>' + mid + '<span>' + q.hi + '</span></div>';
   } else if (q.kind === 'num') {
     body = '<input type="number" class="num-input" data-num="' + q.id + '" min="' + q.min + '" max="' + q.max + '" step="1" inputmode="numeric">' +
            '<div class="err" data-err="' + q.id + '"></div>';
