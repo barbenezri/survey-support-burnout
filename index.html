@@ -348,7 +348,7 @@ function buildPage() {
     const sec = document.createElement('section');
     sec.className = 'survey';
     sec.hidden = true;
-    sec.innerHTML = (b.title ? '<h2>' + b.title + '</h2>' : '') +
+    sec.innerHTML = '' +
                     (b.intro ? '<p class="intro">' + b.intro + '</p>' : '');
     b.questions.forEach(q => {
       n++;
