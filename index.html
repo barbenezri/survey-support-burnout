@@ -149,7 +149,7 @@ section.survey h2{font-size:1.2rem;margin:0 0 6px}
 // כתובת ה-Web App של Google Apps Script (ראה README).
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw305Mh0nGGJOsiFPi8pplYgevvKGnGGrtwWdBe5YTizJycsqF3NeWu5L81QHOaX24oPA/exec';
 
-const EMPLOYMENT = ['בחופשת לידה','בחופשה ללא תשלום (חל"ת) אחרי חופשת הלידה','חזרתי לעבודה','עצמאית, וממשיכה לעבוד באופן חלקי במהלך החופשה','לא עבדתי לפני הלידה','אחר'];
+const EMPLOYMENT = ['בחופשה אחרי הלידה (חופשת לידה או חל"ת)','חזרתי לעבודה','לא עבדתי לפני הלידה','אחר'];
 const PSS_LABELS = ['בכלל לא מסכימה','לא מסכימה','לא מתנגדת ולא מסכימה','מסכימה מעט','מסכימה מאוד'];
 const EPDS_OPTIONS = {
   1: ['כפי שיכולתי תמיד','פחות מתמיד','הרבה פחות מתמיד','בכלל לא'],
@@ -169,19 +169,18 @@ const BLOCKS = [
     title: 'שאלות סינון',
     questions: [
       { id: 'isMother', kind: 'choice', text: 'האם את האם של התינוק/ת?', options: ['כן','לא'], disq: v => v === 2 },
-      { id: 'gender', kind: 'choice', text: 'מהו המגדר שלך?', options: ['אישה','גבר','אחר'], disq: v => v !== 1 },
       { id: 'age', kind: 'num', text: 'מה גילך? (בשנים)', min: 18, max: 120 },
       { id: 'residence', kind: 'choice', text: 'האם את מתגוררת בישראל?', options: ['כן','לא'], disq: v => v === 2 },
       { id: 'babyAge', kind: 'num', text: 'מה גיל התינוק/ת שלך? (בחודשים)', min: 0, max: 12 }
     ]
   },
   {
-    title: 'פרטים דמוגרפיים',
+    title: '',
     questions: [
-      { id: 'employment', kind: 'choice', text: 'מה המצב התעסוקתי שלך כיום?', options: EMPLOYMENT, other: 6 },
-      { id: 'leaveWeeks', kind: 'num', text: 'כמה שבועות את בחופשה עד היום?', min: 0, max: 200, show: a => [1,2,4].includes(a.employment) },
-      { id: 'returnWeeks', kind: 'num', text: 'כמה שבועות היית בחופשה לפני שחזרת לעבודה?', min: 0, max: 200, show: a => a.employment === 3 },
-      { id: 'workScope', kind: 'choice', text: 'מה היקף המשרה שלך?', options: ['משרה מלאה','משרה חלקית'], show: a => a.employment === 3 },
+      { id: 'employment', kind: 'choice', text: 'מה המצב התעסוקתי שלך כיום?', options: EMPLOYMENT, other: 4 },
+      { id: 'leaveWeeks', kind: 'num', text: 'כמה שבועות את בחופשה עד היום?', min: 0, max: 200, show: a => a.employment === 1 },
+      { id: 'returnWeeks', kind: 'num', text: 'כמה שבועות היית בחופשה לפני שחזרת לעבודה?', min: 0, max: 200, show: a => a.employment === 2 },
+      { id: 'workScope', kind: 'choice', text: 'מה היקף המשרה שלך?', options: ['משרה מלאה','משרה חלקית'], show: a => a.employment === 2 },
       { id: 'diagnosed', kind: 'choice', text: 'האם אובחנת אי פעם בדיכאון על ידי איש/אשת מקצוע (רופא/ה, פסיכיאטר/ית או פסיכולוג/ית)?', options: ['כן','לא','מעדיפה לא לענות'] },
       { id: 'firstChild', kind: 'choice', text: 'האם זה התינוק/ת הראשון/ה שלך?', options: ['כן','לא'] },
       { id: 'prevPPD', kind: 'choice', text: 'האם חווית דיכאון אחרי לידה קודמת?', options: ['כן','לא','לא בטוחה','מעדיפה לא לענות'], show: a => a.firstChild === 2 },
@@ -316,7 +315,7 @@ function questionHTML(q, n) {
     body = '<div class="choices">' + q.options.map((o, i) => {
       const v = i + 1;
       const otherInput = q.other === v
-        ? '<input type="text" class="other" data-other="' + q.id + '" placeholder="כתבי כאן">'
+        ? '<input type="text" class="other" data-other="' + q.id + '" placeholder="כתבי כאן" hidden>'
         : '';
       return radioHTML(q.id, v, o) + otherInput;
     }).join('') + '</div>';
@@ -405,6 +404,14 @@ $('root').addEventListener('change', e => {
   if (t.type === 'radio') {
     const q = QMAP[t.name];
     answers[q.id] = Number(t.value);
+    if (q.other) {
+      const box = q.el.querySelector('[data-other="' + q.id + '"]');
+      const isOther = answers[q.id] === q.other;
+      if (box) {
+        box.hidden = !isOther;
+        if (!isOther) { box.value = ''; delete answers[q.id + '_other']; }
+      }
+    }
     if (q.disq && q.disq(answers[q.id])) { showIneligible(); return; }
     refresh();
   }
