@@ -182,12 +182,11 @@ const BLOCKS = [
       { id: 'returnWeeks', kind: 'num', text: 'כמה שבועות היית בחופשה לפני שחזרת לעבודה?', min: 0, max: 200, show: a => a.employment === 2 },
       { id: 'workScope', kind: 'choice', text: 'מה היקף המשרה שלך?', options: ['משרה מלאה','משרה חלקית'], show: a => a.employment === 2 },
       { id: 'diagnosed', kind: 'choice', text: 'האם אובחנת אי פעם בדיכאון על ידי איש/אשת מקצוע (רופא/ה, פסיכיאטר/ית או פסיכולוג/ית)?', options: ['כן','לא','מעדיפה לא לענות'] },
-      { id: 'firstChild', kind: 'choice', text: 'האם זה התינוק/ת הראשון/ה שלך?', options: ['כן','לא'] },
-      { id: 'prevPPD', kind: 'choice', text: 'האם חווית דיכאון אחרי לידה קודמת?', options: ['כן','לא','לא בטוחה','מעדיפה לא לענות'], show: a => a.firstChild === 2 },
+      { id: 'prevPPD', kind: 'choice', text: 'האם חווית דיכאון אחרי לידה קודמת?', options: ['כן','לא','זו הלידה הראשונה שלי','מעדיפה לא לענות'] },
       { id: 'marital', kind: 'choice', text: 'מצב משפחתי:', options: ['נשואה','בזוגיות (לא נשואה)','ללא בן/בת זוג'] },
       { id: 'children', kind: 'choice', text: 'מספר הילדים שלך (כולל התינוק/ת):', options: ['1','2','3','4 ומעלה'] },
       { id: 'education', kind: 'choice', text: 'השכלה:', options: ['תיכונית','על-תיכונית או מקצועית','תואר ראשון','תואר שני ומעלה'] },
-      { id: 'preWork', kind: 'choice', text: 'לפני הלידה עבדת כ:', options: ['שכירה במשרה מלאה','שכירה במשרה חלקית','עצמאית','לא עבדתי'] }
+      { id: 'preWork', kind: 'choice', text: 'מה היה המצב התעסוקתי שלך לפני הלידה?', options: ['שכירה במשרה מלאה','שכירה במשרה חלקית','עצמאית','לא עבדתי'] }
     ]
   },
   {
