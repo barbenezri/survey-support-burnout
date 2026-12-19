@@ -378,7 +378,7 @@ const BLOCKS = [
       { id: 'isMother', kind: 'choice', text: ['האם את האם של התינוק/ת?', 'Are you the mother of the baby?'], options: [['כן','Yes'],['לא','No']], disq: v => v === 2 },
       { id: 'age', kind: 'num', text: ['מה גילך? (בשנים)', 'How old are you? (in years)'], min: 18, max: 120 },
       { id: 'residence', kind: 'choice', text: ['האם את מתגוררת בישראל?', 'Do you live in Israel?'], options: [['כן','Yes'],['לא','No']], disq: v => v === 2 },
-      { id: 'babyAge', kind: 'num', text: ['מה גיל התינוק/ת שלך? (בחודשים)', 'How old is your baby? (in months)'], min: 0, max: 12 },
+      { id: 'babyAge', kind: 'num', text: ['מה גיל התינוק/ת שלך? (בחודשים, עד 24)', 'How old is your baby? (in months, up to 24)'], min: 0, max: 24 },
       { id: 'employment', kind: 'choice', text: ['מה המצב התעסוקתי שלך כיום?', 'What is your current employment status?'], options: EMPLOYMENT, other: 4 },
       { id: 'leaveWeeks', kind: 'num', text: ['כמה שבועות את בחופשה עד היום?', 'How many weeks have you been on leave so far?'], min: 0, max: 200, show: a => a.employment === 1 },
       { id: 'returnWeeks', kind: 'num', text: ['כמה שבועות היית בחופשה לפני שחזרת לעבודה?', 'How many weeks were you on leave before you returned to work?'], min: 0, max: 200, show: a => a.employment === 2 },

@@ -12,7 +12,7 @@ const COLUMNS = [
   { id: "isMother", label: "q1: האם את האם של התינוק/ת?" },
   { id: "age", label: "q2: מה גילך? (בשנים)" },
   { id: "residence", label: "q3: האם את מתגוררת בישראל?" },
-  { id: "babyAge", label: "q4: מה גיל התינוק/ת שלך? (בחודשים)" },
+  { id: "babyAge", label: "q4: מה גיל התינוק/ת שלך? (בחודשים, עד 24)" },
   { id: "employment", label: "q5: מה המצב התעסוקתי שלך כיום?" },
   { id: "employment_other", label: "q5 (אחר): מה המצב התעסוקתי שלך כיום?" },
   { id: "leaveWeeks", label: "q6: כמה שבועות את בחופשה עד היום?" },
